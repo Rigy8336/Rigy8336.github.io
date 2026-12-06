@@ -1,263 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MPG Calculator | Richard | Programming Portfolio</title>
-    <link rel="icon" type="image/png" href="logo.png">
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f5f7fa;
-            color: #1f2937;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MPG Calculator | Richard | Programming Portfolio</title>
+<link rel="icon" type="image/png" href="logo.png">
+<style>
 
-        header {
-            background-color: #111827;
-            color: white;
-            padding: 20px 10%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fa;color:#1f2937}
+header{background:#111827;color:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:48px;height:48px;object-fit:contain}
+.logo h1{margin:0;font-size:25px}
+.logo span{font-size:12px;color:#94a3b8}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:15px}
+nav a:hover{color:#38bdf8}
+.hero{background:#1e3a8a;color:white;padding:70px 8%}
+.hero h2{font-size:42px;margin:0 0 12px}
+.hero p{font-size:18px;line-height:1.7;max-width:760px}
+main{max-width:1050px;margin:auto;padding:55px 22px}
+h2{color:#1e3a8a}
+.panel,.project{background:white;padding:25px;border-radius:12px;box-shadow:0 5px 15px #00000010}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.project h3{color:#1e3a8a;margin-top:8px}
+.project p,.panel p{line-height:1.65}
+.button,button{display:inline-block;margin-top:15px;padding:12px 22px;background:#38bdf8;color:white;border:0;border-radius:8px;text-decoration:none;cursor:pointer;font-size:15px}
+.button:hover,button:hover{background:#0ea5e9}
+label{display:block;font-weight:bold;margin:17px 0 7px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+textarea{min-height:110px;resize:vertical}
+.result{margin-top:18px;padding:15px;background:#eff6ff;border-left:5px solid #38bdf8;border-radius:8px;line-height:1.6}
+footer{background:#111827;color:white;text-align:center;padding:25px;margin-top:35px}
+@media(max-width:700px){header{flex-direction:column}.hero{padding:50px 22px}.hero h2{font-size:33px}nav{justify-content:center;gap:14px}}
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .logo-icon {
-            width: 50px;
-            height: 50px;
-            display: block;
-        }
-
-        .logo h1 {
-            margin: 0;
-            font-size: 26px;
-        }
-
-        .logo span {
-            font-size: 12px;
-            color: #94a3b8;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 25px;
-            font-size: 16px;
-        }
-
-        nav a:hover {
-            color: #38bdf8;
-        }
-
-        .hero {
-            background-color: #1e3a8a;
-            color: white;
-            padding: 70px 10%;
-        }
-
-        .hero h2 {
-            font-size: 42px;
-            margin: 0 0 15px;
-        }
-
-        .hero p {
-            font-size: 19px;
-            max-width: 700px;
-            line-height: 1.6;
-        }
-
-        main {
-            max-width: 850px;
-            margin: auto;
-            padding: 65px 20px;
-        }
-
-        .calculator {
-            background-color: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-        }
-
-        .calculator h2 {
-            color: #1e3a8a;
-            margin-top: 0;
-        }
-
-        .calculator p {
-            font-size: 17px;
-            line-height: 1.6;
-        }
-
-        label {
-            display: block;
-            margin: 20px 0 8px;
-            font-weight: bold;
-        }
-
-        input {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 13px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 16px;
-        }
-
-        input:focus {
-            outline: 2px solid #38bdf8;
-            border-color: #38bdf8;
-        }
-
-        button, .back-button {
-            display: inline-block;
-            margin-top: 22px;
-            padding: 12px 25px;
-            background-color: #38bdf8;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        button:hover, .back-button:hover {
-            background-color: #0ea5e9;
-        }
-
-        #result {
-            margin-top: 25px;
-            padding: 18px;
-            background-color: #eff6ff;
-            border-left: 5px solid #38bdf8;
-            border-radius: 8px;
-            font-size: 19px;
-            line-height: 1.5;
-        }
-
-        .formula {
-            color: #64748b;
-            font-size: 14px !important;
-        }
-
-        footer {
-            background-color: #111827;
-            color: white;
-            text-align: center;
-            padding: 30px;
-        }
-
-        @media (max-width: 700px) {
-            header {
-                flex-direction: column;
-                gap: 20px;
-            }
-
-            nav a {
-                margin: 0 8px;
-            }
-
-            .hero {
-                padding: 55px 20px;
-            }
-
-            .hero h2 {
-                font-size: 34px;
-            }
-        }
-    </style>
+main{max-width:850px}
+.hero{padding:70px 8%}
+.calculator h2{margin-top:0}
+.formula{color:#64748b;font-size:14px}
+</style>
 </head>
-
 <body>
-    <header>
-        <div class="logo">
-            <img src="logo.png" alt="Richard programming logo" class="logo-icon">
-            <div>
-                <h1>Richard</h1>
-                <span>Programming Portfolio</span>
-            </div>
-        </div>
 
-        <nav>
-            <a href="index.html#home">Home</a>
-            <a href="index.html#about">About</a>
-            <a href="index.html#projects">Projects</a>
-            <a href="index.html#contact">Contact</a>
-        </nav>
-    </header>
+<header>
+  <div class="logo">
+    <img src="logo.png" alt="Richard logo" class="logo-icon">
+    <div><h1>Richard</h1><span>Programming Portfolio</span></div>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="applications.html">Applications</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
 
-    <div class="hero">
-        <h2>Miles Per Gallon Calculator</h2>
-        <p>
-            This project calculates a vehicle's fuel efficiency.
-            Enter the miles traveled and the gallons of gas used
-            to find the miles per gallon (MPG).
-        </p>
-    </div>
-
-    <main>
-        <div class="calculator">
-            <h2>Calculate Your MPG</h2>
-            <p>Enter the information below to calculate your vehicle's fuel efficiency.</p>
-
-            <form id="mpgForm">
-                <label for="miles">Miles Traveled</label>
-                <input type="number" id="miles" min="0" step="any"
-                       placeholder="Example: 300" required>
-
-                <label for="gallons">Gallons of Gas Used</label>
-                <input type="number" id="gallons" min="0" step="any"
-                       placeholder="Example: 10" required>
-
-                <button type="submit">Calculate MPG</button>
-            </form>
-
-            <div id="result" aria-live="polite">
-                Your miles per gallon result will appear here.
-            </div>
-
-            <p class="formula">
-                Formula: MPG = Miles Traveled ÷ Gallons of Gas Used
-            </p>
-
-            <a href="index.html#projects" class="back-button">Back to Projects</a>
-        </div>
-    </main>
-
-    <footer>
-        <p>© 2026 Richard | Programming Portfolio</p>
-    </footer>
-
-    <script>
-        // Calculate miles per gallon when the form is submitted.
-        document.getElementById("mpgForm").addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            // Get the values entered by the user.
-            const miles = Number(document.getElementById("miles").value);
-            const gallons = Number(document.getElementById("gallons").value);
-            const result = document.getElementById("result");
-
-            // Check that both values are greater than zero.
-            if (miles <= 0 || gallons <= 0 ||
-                !Number.isFinite(miles) || !Number.isFinite(gallons)) {
-                result.textContent = "Please enter numbers greater than zero for both fields.";
-                return;
-            }
-
-            // Divide miles by gallons to calculate MPG.
-            const mpg = miles / gallons;
-
-            // Display the answer rounded to two decimal places.
-            result.textContent = "Your vehicle gets " + mpg.toFixed(2) + " miles per gallon (MPG).";
-        });
-    </script>
+<section class="hero">
+<h2>Miles Per Gallon Calculator</h2>
+<p>This project calculates a vehicle's fuel efficiency. Enter the miles traveled and gallons of gas used to find the miles per gallon (MPG).</p>
+</section>
+<main>
+<section class="panel calculator">
+<h2>Calculate Your MPG</h2>
+<p>Enter the information below to calculate your vehicle's fuel efficiency.</p>
+<form id="mpgForm">
+<label for="miles">Miles Traveled</label>
+<input type="number" id="miles" min="0" step="any" placeholder="Example: 300" required>
+<label for="gallons">Gallons of Gas Used</label>
+<input type="number" id="gallons" min="0" step="any" placeholder="Example: 10" required>
+<button type="submit">Calculate MPG</button>
+</form>
+<div class="result" id="result" aria-live="polite">Your miles per gallon result will appear here.</div>
+<p class="formula">Formula: MPG = Miles Traveled ÷ Gallons of Gas Used</p>
+<a href="applications.html" class="button">Back to Applications</a>
+</section>
+</main>
+<footer><p>© 2026 Richard | Programming Portfolio</p></footer>
+<script>
+document.getElementById("mpgForm").addEventListener("submit",function(event){
+  event.preventDefault();
+  const miles=Number(document.getElementById("miles").value);
+  const gallons=Number(document.getElementById("gallons").value);
+  const result=document.getElementById("result");
+  if(miles<=0||gallons<=0||!Number.isFinite(miles)||!Number.isFinite(gallons)){
+    result.textContent="Please enter numbers greater than zero for both fields.";
+    return;
+  }
+  const mpg=miles/gallons;
+  result.textContent="Your vehicle gets "+mpg.toFixed(2)+" miles per gallon (MPG).";
+});
+</script>
 </body>
 </html>

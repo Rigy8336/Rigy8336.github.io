@@ -1,430 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Richard | Programming Portfolio</title>
-
-    <!-- Favicon uses the new logo -->
-    <link rel="icon" type="image/png" href="logo.png">
-
-    <style>
-
-        /* ---------- GENERAL ---------- */
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f5f7fa;
-            color: #1f2937;
-        }
-
-
-        /* ---------- HEADER ---------- */
-
-        header {
-            background-color: #111827;
-            color: white;
-            padding: 20px 10%;
-
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-
-        /* Programming Logo */
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        /* NEW: logo is now a PNG image instead of a styled div */
-        .logo-icon {
-            width: 50px;
-            height: 50px;
-            display: block;
-        }
-
-        .logo h1 {
-            margin: 0;
-            font-size: 26px;
-        }
-
-        .logo span {
-            font-size: 12px;
-            color: #94a3b8;
-        }
-
-
-        /* ---------- NAVIGATION ---------- */
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 25px;
-            font-size: 16px;
-        }
-
-        nav a:hover {
-            color: #38bdf8;
-        }
-
-
-        /* ---------- HERO ---------- */
-
-        .hero {
-            background-color: #1e3a8a;
-            color: white;
-
-            padding: 100px 10%;
-        }
-
-        .hero h2 {
-            font-size: 48px;
-            margin-bottom: 15px;
-        }
-
-        .hero p {
-            font-size: 20px;
-            max-width: 700px;
-            line-height: 1.6;
-        }
-
-
-        /* ---------- BUTTON ---------- */
-
-        .button {
-            display: inline-block;
-
-            margin-top: 20px;
-            padding: 12px 25px;
-
-            background-color: #38bdf8;
-            color: white;
-
-            text-decoration: none;
-            border-radius: 8px;
-        }
-
-        .button:hover {
-            background-color: #0ea5e9;
-        }
-
-
-        /* ---------- SECTIONS ---------- */
-
-        section {
-            max-width: 1000px;
-            margin: auto;
-            padding: 70px 20px;
-        }
-
-        section h2 {
-            font-size: 32px;
-            margin-bottom: 20px;
-        }
-
-        section p {
-            font-size: 18px;
-            line-height: 1.7;
-        }
-
-
-        /* ---------- PROJECTS ---------- */
-
-        .projects {
-            display: flex;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
-
-        .project {
-            background-color: white;
-
-            padding: 25px;
-
-            flex: 1;
-            min-width: 250px;
-
-            border-radius: 12px;
-
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-
-            transition: transform 0.3s;
-        }
-
-        .project:hover {
-            transform: translateY(-5px);
-        }
-
-        .project h3 {
-            color: #1e3a8a;
-        }
-
-
-        /* Programming Project Icon */
-
-        .project-icon {
-            font-size: 35px;
-            color: #38bdf8;
-            font-family: monospace;
-            font-weight: bold;
-        }
-
-
-        /* ---------- CONTACT ---------- */
-
-        #contact {
-            text-align: center;
-        }
-
-
-        /* ---------- FOOTER ---------- */
-
-        footer {
-            background-color: #111827;
-            color: white;
-
-            text-align: center;
-
-            padding: 30px;
-        }
-
-
-        /* ---------- MOBILE ---------- */
-
-        @media (max-width: 700px) {
-
-            header {
-                flex-direction: column;
-                gap: 20px;
-            }
-
-            nav a {
-                margin: 0 8px;
-            }
-
-            .hero h2 {
-                font-size: 36px;
-            }
-
-            .hero {
-                padding: 70px 20px;
-            }
-
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Richard | Programming Portfolio</title>
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fa;color:#1f2937}
+header{background:#111827;color:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:48px;height:48px;object-fit:contain}
+.logo h1{margin:0;font-size:25px}
+.logo span{font-size:12px;color:#94a3b8}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:15px}
+nav a:hover{color:#38bdf8}
+.hero{background:#1e3a8a;color:white;padding:70px 8%}
+.hero h2{font-size:42px;margin:0 0 12px}
+.hero p{font-size:18px;line-height:1.7;max-width:760px}
+main{max-width:1050px;margin:auto;padding:55px 22px}
+h2{color:#1e3a8a}
+.panel,.project{background:white;padding:25px;border-radius:12px;box-shadow:0 5px 15px #00000010}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.project h3{color:#1e3a8a;margin-top:8px}
+.project p,.panel p{line-height:1.65}
+.button,button{display:inline-block;margin-top:15px;padding:12px 22px;background:#38bdf8;color:white;border:0;border-radius:8px;text-decoration:none;cursor:pointer;font-size:15px}
+.button:hover,button:hover{background:#0ea5e9}
+label{display:block;font-weight:bold;margin:17px 0 7px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+textarea{min-height:110px;resize:vertical}
+.result{margin-top:18px;padding:15px;background:#eff6ff;border-left:5px solid #38bdf8;border-radius:8px;line-height:1.6}
+footer{background:#111827;color:white;text-align:center;padding:25px;margin-top:35px}
+@media(max-width:700px){header{flex-direction:column}.hero{padding:50px 22px}.hero h2{font-size:33px}nav{justify-content:center;gap:14px}}
+
+.hero{padding:95px 8%}
+.hero h2{font-size:46px}
+section.content{max-width:1050px;margin:auto;padding:55px 22px}
+</style>
 </head>
-
-
 <body>
 
-
-    <!-- ================= HEADER ================= -->
-
-    <header>
-
-        <div class="logo">
-
-            <!-- NEW: PNG logo (keep logo.png in the same folder as this file) -->
-            <img src="logo.png" alt="Richard logo" class="logo-icon">
-
-            <div>
-                <h1>Richard</h1>
-                <span>Programming Portfolio</span>
-            </div>
-
-        </div>
-
-
-        <nav>
-
-            <a href="#home">Home</a>
-
-            <a href="#about">About</a>
-
-            <a href="#projects">Projects</a>
-
-            <a href="#contact">Contact</a>
-
-        </nav>
-
-    </header>
-
-
-
-    <!-- ================= HOME ================= -->
-
-    <div class="hero" id="home">
-
-        <h2>Computer Information Systems Student</h2>
-
-        <p>
-            Welcome to my programming portfolio. This website showcases
-            the projects, skills, and experiences I am developing as I
-            continue my journey in technology and programming.
-        </p>
-
-        <a href="#projects" class="button">
-            View My Projects
-        </a>
-
-    </div>
-
-
-
-    <!-- ================= ABOUT ================= -->
-
-    <section id="about">
-
-        <h2>About Me</h2>
-
-        <p>
-            I am a Computer Information Systems student with a strong
-            interest in programming, software development
-            and information technology.
-        </p>
-
-        <p>
-            I enjoy learning how technology works and building projects
-            that can solve real-world problems. My goal is to continue
-            developing my technical skills and earn my associate's degree
-            while preparing for a career in the technology industry.
-        </p>
-
-    </section>
-
-
-
-    <!-- ================= PROJECTS ================= -->
-
-    <section id="projects">
-
-        <h2>Programming Projects</h2>
-
-
-        <div class="projects">
-
-
-            <!-- Project 1 -->
-
-            <div class="project">
-
-                <div class="project-icon">
-                    &lt;/&gt;
-                </div>
-
-                <h3>Website Development</h3>
-
-                <p>
-                    Websites created using HTML and CSS while developing
-                    my web development and programming skills.
-                </p>
-
-            </div>
-
-
-
-            <!-- Project 2 -->
-
-            <div class="project">
-
-                <div class="project-icon">
-                    { }
-                </div>
-
-                <h3>Programming Projects</h3>
-
-                <p>
-                    Programming projects designed to improve my problem
-                    solving, logic, and software development skills.
-                </p>
-
-            </div>
-
-
-
-            <!-- MPG Calculator Project -->
-            <div class="project">
-
-                <div class="project-icon">
-                    MPG
-                </div>
-
-                <h3>MPG Calculator</h3>
-
-                <p>
-                    A JavaScript calculator that measures fuel efficiency
-                    using miles traveled and gallons of gas used.
-                </p>
-
-                <a href="mpg-calculator.html" class="button">Open Calculator</a>
-
-            </div>
-
-
-            <!-- Project 3 -->
-
-            <div class="project">
-
-                <div class="project-icon">
-                    #!
-                </div>
-
-                <h3>Technology Projects</h3>
-
-                <p>
-                    Technology projects focused on creating practical
-                    solutions for everyday problems.
-                </p>
-
-            </div>
-
-
-
-        </div>
-
-    </section>
-
-
-
-    <!-- ================= CONTACT ================= -->
-
-    <section id="contact">
-
-        <h2>Contact Me</h2>
-
-        <p>
-            Interested in connecting or learning more about my work?
-        </p>
-
-        <p>
-            <strong>Email:</strong>
-            richardgyampoh19@gmail.com
-        </p>
-
-    </section>
-
-
-
-    <!-- ================= FOOTER ================= -->
-
-    <footer>
-
-        <p>
-            © 2026 Richard | Programming Portfolio
-        </p>
-
-    </footer>
-
-
+<header>
+  <div class="logo">
+    <img src="logo.png" alt="Richard logo" class="logo-icon">
+    <div><h1>Richard</h1><span>Programming Portfolio</span></div>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="applications.html">Applications</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Computer Information Systems Student</h2>
+  <p>Welcome to my programming portfolio. This website showcases the projects, applications, and skills I am developing as I continue learning about technology and programming.</p>
+  <a class="button" href="applications.html">Explore My Applications</a>
+</section>
+<section class="content">
+  <h2>Welcome to My Portfolio</h2>
+  <p>I am building practical web projects while developing my skills in HTML, CSS, JavaScript, and problem solving. Explore the pages to learn more about me and try the interactive applications.</p>
+  <div class="grid">
+    <article class="project"><h3>About Me</h3><p>Learn about my interests, studies, and goals in technology.</p><a class="button" href="about.html">Read About Me</a></article>
+    <article class="project"><h3>Applications</h3><p>Try interactive JavaScript projects, including a mileage calculator.</p><a class="button" href="applications.html">View Applications</a></article>
+    <article class="project"><h3>Contact</h3><p>Find contact information and use the sample contact form.</p><a class="button" href="contact.html">Contact Me</a></article>
+  </div>
+</section>
+<footer><p>© 2026 Richard | Programming Portfolio</p></footer>
 </body>
-
 </html>
